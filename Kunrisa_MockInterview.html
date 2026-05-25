@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cathay Pacific — Mock Interview</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #006DAE;
+    --teal-dark: #00487A;
+    --teal-light: #E6F4FB;
+    --gold: #B8860B;
+    --gold-light: #FFF8E1;
+    --dark: #0D1B2A;
+    --gray: #F4F7FA;
+    --text: #1A2B3C;
+    --muted: #7A8FA6;
+    --white: #FFFFFF;
+    --red: #D32F2F;
+    --green: #2E7D32;
+    --green-light: #E8F5E9;
+    --red-light: #FFEBEE;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background */
+  .bg-pattern {
+    position: fixed; inset: 0; z-index: 0;
+    background: 
+      radial-gradient(ellipse at 20% 50%, rgba(0,109,174,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(184,134,11,0.08) 0%, transparent 50%),
+      linear-gradient(135deg, #0D1B2A 0%, #0A1520 50%, #111E2D 100%);
+  }
+
+  .container {
+    position: relative; z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 48px 0 32px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 36px;
+  }
+
+  .airline-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0,109,174,0.15);
+    border: 1px solid rgba(0,109,174,0.3);
+    border-radius: 100px;
+    padding: 8px 20px;
+    margin-bottom: 20px;
+  }
+
+  .airline-badge span {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #6BB8E0;
+    text-transform: uppercase;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .header p {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* Status bar */
+  .status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 14px 20px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .status-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--muted);
+  }
+
+  .status-dot.active { background: #4CAF50; box-shadow: 0 0 8px #4CAF50; animation: pulse 2s infinite; }
+  .status-dot.recording { background: #F44336; box-shadow: 0 0 8px #F44336; animation: pulse 1s infinite; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .question-counter {
+    font-size: 13px;
+    color: #6BB8E0;
+    font-weight: 600;
+  }
+
+  /* Interviewer card */
+  .interviewer-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    padding: 28px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .interviewer-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal), #6BB8E0);
+    border-radius: 24px 24px 0 0;
+  }
+
+  .interviewer-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), #6BB8E0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .interviewer-info h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .interviewer-info p {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .question-bubble {
+    background: rgba(0,109,174,0.12);
+    border: 1px solid rgba(0,109,174,0.2);
+    border-radius: 16px;
+    padding: 20px;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.6;
+    min-height: 60px;
+    position: relative;
+  }
+
+  .question-bubble.loading::after {
+    content: '...';
+    animation: dots 1.2s infinite;
+  }
+
+  @keyframes dots {
+    0%, 20% { content: '.'; }
+    40% { content: '..'; }
+    60%, 100% { content: '...'; }
+  }
+
+  .category-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #6BB8E0;
+    background: rgba(0,109,174,0.15);
+    border-radius: 6px;
+    padding: 3px 10px;
+    margin-bottom: 12px;
+  }
+
+  /* Voice controls */
+  .voice-section {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    padding: 28px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .mic-btn {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .mic-btn.idle {
+    background: linear-gradient(135deg, var(--teal), #6BB8E0);
+    box-shadow: 0 8px 32px rgba(0,109,174,0.4);
+  }
+
+  .mic-btn.idle:hover {
+    transform: scale(1.08);
+    box-shadow: 0 12px 40px rgba(0,109,174,0.6);
+  }
+
+  .mic-btn.recording {
+    background: linear-gradient(135deg, #D32F2F, #F44336);
+    box-shadow: 0 8px 32px rgba(211,47,47,0.5);
+    animation: recordPulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes recordPulse {
+    0%, 100% { box-shadow: 0 8px 32px rgba(211,47,47,0.5); }
+    50% { box-shadow: 0 8px 48px rgba(211,47,47,0.8), 0 0 0 16px rgba(211,47,47,0.1); }
+  }
+
+  .mic-btn.processing {
+    background: linear-gradient(135deg, var(--gold), #D4A017);
+    box-shadow: 0 8px 32px rgba(184,134,11,0.4);
+    animation: spin 2s linear infinite;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .mic-label {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .transcript-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 15px;
+    color: var(--white);
+    min-height: 60px;
+    text-align: left;
+    line-height: 1.6;
+    font-style: italic;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .transcript-box.empty { color: var(--muted); font-style: normal; }
+
+  /* Submit button */
+  .submit-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    margin-top: 12px;
+    background: linear-gradient(135deg, var(--teal), #0085D4);
+    color: var(--white);
+    box-shadow: 0 4px 20px rgba(0,109,174,0.35);
+  }
+
+  .submit-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(0,109,174,0.5);
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Feedback card */
+  .feedback-card {
+    border-radius: 24px;
+    padding: 28px;
+    margin-bottom: 20px;
+    display: none;
+    border: 1px solid;
+  }
+
+  .feedback-card.show { display: block; animation: fadeIn 0.5s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .feedback-card.good {
+    background: rgba(46,125,50,0.08);
+    border-color: rgba(46,125,50,0.3);
+  }
+
+  .feedback-card.improve {
+    background: rgba(0,109,174,0.06);
+    border-color: rgba(0,109,174,0.2);
+  }
+
+  .feedback-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .feedback-icon { font-size: 22px; }
+
+  .feedback-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .score-badge {
+    margin-left: auto;
+    background: rgba(255,255,255,0.1);
+    border-radius: 100px;
+    padding: 4px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .feedback-text {
+    font-size: 15px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .correction-box {
+    background: rgba(255,255,255,0.05);
+    border-left: 3px solid #6BB8E0;
+    border-radius: 0 10px 10px 0;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+
+  .correction-box .label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #6BB8E0;
+    margin-bottom: 8px;
+  }
+
+  .correction-box .content {
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.6;
+  }
+
+  .improvements-list {
+    list-style: none;
+    margin-top: 12px;
+  }
+
+  .improvements-list li {
+    display: flex;
+    gap: 10px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    line-height: 1.5;
+  }
+
+  .improvements-list li:last-child { border-bottom: none; }
+  .improvements-list li::before { content: '→'; color: #6BB8E0; flex-shrink: 0; font-weight: 700; }
+
+  /* Summary panel */
+  .summary-card {
+    background: rgba(184,134,11,0.08);
+    border: 1px solid rgba(184,134,11,0.25);
+    border-radius: 24px;
+    padding: 28px;
+    margin-bottom: 20px;
+    display: none;
+  }
+
+  .summary-card.show { display: block; animation: fadeIn 0.5s ease; }
+
+  .summary-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+
+  .summary-item {
+    background: rgba(255,255,255,0.04);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border-left: 3px solid;
+  }
+
+  .summary-item.fix { border-color: #F44336; }
+  .summary-item.good { border-color: #4CAF50; }
+
+  .summary-item .q { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .summary-item .note { font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.5; }
+
+  /* Action buttons */
+  .action-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-next {
+    flex: 1;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--teal), #0085D4);
+    color: var(--white);
+    transition: all 0.3s ease;
+  }
+
+  .btn-next:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,109,174,0.4); }
+
+  .btn-summary {
+    flex: 1;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(184,134,11,0.4);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    background: rgba(184,134,11,0.1);
+    color: #D4A017;
+    transition: all 0.3s ease;
+  }
+
+  .btn-summary:hover { background: rgba(184,134,11,0.2); }
+
+  .btn-restart {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.15);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.3s ease;
+    margin-top: 12px;
+  }
+
+  .btn-restart:hover { color: var(--white); border-color: rgba(255,255,255,0.3); }
+
+  /* Speaking wave */
+  .wave-bars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 32px;
+    margin-bottom: 8px;
+  }
+
+  .wave-bar {
+    width: 4px;
+    border-radius: 2px;
+    background: var(--teal);
+    animation: wave 1s ease-in-out infinite;
+  }
+
+  .wave-bar:nth-child(2) { animation-delay: 0.1s; }
+  .wave-bar:nth-child(3) { animation-delay: 0.2s; }
+  .wave-bar:nth-child(4) { animation-delay: 0.3s; }
+  .wave-bar:nth-child(5) { animation-delay: 0.4s; }
+
+  @keyframes wave {
+    0%, 100% { height: 8px; opacity: 0.4; }
+    50% { height: 28px; opacity: 1; }
+  }
+
+  .wave-bars.hidden { display: none; }
+
+  /* Mode selector */
+  .mode-selector {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 6px;
+  }
+
+  .mode-btn {
+    flex: 1;
+    padding: 10px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    background: transparent;
+    color: var(--muted);
+  }
+
+  .mode-btn.active {
+    background: var(--teal);
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(0,109,174,0.4);
+  }
+
+  /* Text fallback */
+  .text-input {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--white);
+    resize: vertical;
+    min-height: 100px;
+    outline: none;
+    transition: border-color 0.3s;
+    margin-top: 8px;
+    display: none;
+  }
+
+  .text-input:focus { border-color: rgba(0,109,174,0.5); }
+  .text-input::placeholder { color: var(--muted); }
+
+  /* Loading spinner */
+  .spinner {
+    display: inline-block;
+    width: 18px; height: 18px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: var(--white);
+    border-radius: 50%;
+    animation: rotate 0.8s linear infinite;
+    vertical-align: middle;
+    margin-right: 8px;
+  }
+
+  @keyframes rotate { to { transform: rotate(360deg); } }
+
+  .ai-speaking {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #6BB8E0;
+    margin-top: 10px;
+    justify-content: center;
+  }
+
+  .ai-speaking.show { display: flex; }
+
+  /* No browser support warning */
+  .no-support {
+    background: rgba(211,47,47,0.1);
+    border: 1px solid rgba(211,47,47,0.3);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #EF9A9A;
+    margin-bottom: 16px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-pattern"></div>
+
+<div class="container">
+  <div class="header">
+    <div class="airline-badge">
+      <span>✈ Cathay Pacific</span>
+    </div>
+    <h1>Mock Interview<br>Practice Session</h1>
+    <p>AI Interviewer — Real-time voice feedback for Kunrisa • 200 Questions</p>
+  </div>
+
+  <!-- Mode selector -->
+  <div class="mode-selector">
+    <button class="mode-btn active" onclick="setMode('voice')" id="modeVoice">🎙 Voice Mode</button>
+    <button class="mode-btn" onclick="setMode('text')" id="modeText">⌨️ Text Mode</button>
+  </div>
+
+  <!-- Session length selector -->
+  <div class="mode-selector" style="margin-bottom:16px;">
+    <button class="mode-btn active" onclick="setSessionLength(5)" id="len5">5 Questions</button>
+    <button class="mode-btn" onclick="setSessionLength(10)" id="len10">10 Questions</button>
+    <button class="mode-btn" onclick="setSessionLength(15)" id="len15">15 Questions</button>
+  </div>
+
+  <div class="no-support" id="noSupport" style="display:none;">
+    ⚠️ Your browser may not support speech recognition. Please use Chrome for best experience, or switch to Text Mode.
+  </div>
+
+  <!-- Status bar -->
+  <div class="status-bar">
+    <div class="status-item">
+      <div class="status-dot active" id="statusDot"></div>
+      <span id="statusText">Ready to begin</span>
+    </div>
+    <div class="question-counter" id="qCounter">Question 1 of 10</div>
+  </div>
+
+  <!-- Interviewer -->
+  <div class="interviewer-card">
+    <div class="interviewer-header">
+      <div class="avatar">👩‍💼</div>
+      <div class="interviewer-info">
+        <h3>Ms. Sarah Chen</h3>
+        <p>Senior Recruiter — Cathay Pacific Cabin Crew</p>
+      </div>
+    </div>
+    <div class="category-tag" id="questionCategory">Motivation</div>
+    <div class="question-bubble" id="questionText">
+      Welcome Kunrisa! I'm glad you're here today. Let's begin. Please tell me about yourself and what brings you to Cathay Pacific.
+    </div>
+    <button onclick="speakQuestion(document.getElementById('questionText').textContent)" style="margin-top:12px;background:rgba(0,109,174,0.15);border:1px solid rgba(0,109,174,0.3);color:#6BB8E0;border-radius:10px;padding:8px 16px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;">
+      🔊 Read question again
+    </button>
+    <div class="ai-speaking" id="aiSpeaking">
+      <div class="wave-bars">
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+      </div>
+      AI is speaking...
+    </div>
+  </div>
+
+  <!-- Voice/Text Input -->
+  <div class="voice-section">
+    <div class="wave-bars hidden" id="recordingWave">
+      <div class="wave-bar" style="background:#F44336"></div>
+      <div class="wave-bar" style="background:#F44336"></div>
+      <div class="wave-bar" style="background:#F44336"></div>
+      <div class="wave-bar" style="background:#F44336"></div>
+      <div class="wave-bar" style="background:#F44336"></div>
+    </div>
+
+    <button class="mic-btn idle" id="micBtn" onclick="toggleRecording()">🎙</button>
+    <div class="mic-label" id="micLabel">Tap to start speaking</div>
+
+    <div class="transcript-box empty" id="transcriptBox">
+      Your answer will appear here as you speak...
+    </div>
+
+    <textarea class="text-input" id="textInput" placeholder="Type your answer here..."></textarea>
+
+    <button class="submit-btn" id="submitBtn" onclick="submitAnswer()" disabled>
+      Submit Answer →
+    </button>
+  </div>
+
+  <!-- Feedback -->
+  <div class="feedback-card" id="feedbackCard">
+    <div class="feedback-header">
+      <span class="feedback-icon" id="feedbackIcon">💬</span>
+      <h3 id="feedbackTitle">Feedback</h3>
+      <div class="score-badge" id="scoreBadge">-/10</div>
+    </div>
+    <div class="feedback-text" id="feedbackText"></div>
+    <div id="correctionArea"></div>
+    <ul class="improvements-list" id="improvementsList"></ul>
+
+    <div class="action-row" style="margin-top:20px;">
+      <button class="btn-next" onclick="nextQuestion()" id="btnNext">Next Question →</button>
+      <button class="btn-summary" onclick="showSummary()">View Summary 📋</button>
+    </div>
+  </div>
+
+  <!-- Summary -->
+  <div class="summary-card" id="summaryCard">
+    <h2>📋 Session Summary</h2>
+    <div id="summaryContent"></div>
+    <button class="btn-restart" onclick="restartSession()">↺ Start New Session</button>
+  </div>
+</div>
+
+<script>
+// ── FULL QUESTION BANK (200) ──────────────────────────────────────────
+const questionBank = [
+  // ── INTRODUCTION (10) ──
+  { category: "Introduction", q: "Please tell me about yourself and what brings you to Cathay Pacific." },
+  { category: "Introduction", q: "Walk me through your career journey from the beginning to today." },
+  { category: "Introduction", q: "How would you describe yourself in three words, and why those three?" },
+  { category: "Introduction", q: "What do the people closest to you say about who you are?" },
+  { category: "Introduction", q: "Tell me one thing about yourself that isn't on your CV." },
+  { category: "Introduction", q: "What has shaped you the most as a professional?" },
+  { category: "Introduction", q: "How do you think your background in hospitality prepared you for this role?" },
+  { category: "Introduction", q: "What is the most important lesson you have learned in your career so far?" },
+  { category: "Introduction", q: "Describe yourself the way a passenger who loves you would describe you." },
+  { category: "Introduction", q: "What makes you, you — in a professional context?" },
+
+  // ── MOTIVATION (15) ──
+  { category: "Motivation", q: "Why do you want to be a cabin crew member specifically for Cathay Pacific?" },
+  { category: "Motivation", q: "What made you decide to transition from your current role into aviation?" },
+  { category: "Motivation", q: "You've built a successful management career. Why start over as a junior cabin crew?" },
+  { category: "Motivation", q: "Why Cathay Pacific and not another airline?" },
+  { category: "Motivation", q: "Where do you see yourself in 5 years with Cathay Pacific?" },
+  { category: "Motivation", q: "You're overqualified for this role. Why should we believe you'll stay long-term?" },
+  { category: "Motivation", q: "What does 'Move Beyond' mean to you personally?" },
+  { category: "Motivation", q: "What excites you most about this role — and what worries you?" },
+  { category: "Motivation", q: "Why is now the right time for you to make this career change?" },
+  { category: "Motivation", q: "How long have you wanted to be cabin crew, and what stopped you before?" },
+  { category: "Motivation", q: "What sacrifices are you prepared to make for this career?" },
+  { category: "Motivation", q: "Are you comfortable with the idea of being based in Hong Kong or relocating?" },
+  { category: "Motivation", q: "What do you know about the lifestyle of a cabin crew — irregular hours, jet lag, time away from home?" },
+  { category: "Motivation", q: "If Cathay Pacific didn't exist, which airline would you want to work for, and why?" },
+  { category: "Motivation", q: "What would make you leave this job if you got it?" },
+
+  // ── STRENGTH (12) ──
+  { category: "Strength", q: "What is your greatest strength and can you give me a real example of it?" },
+  { category: "Strength", q: "What do colleagues say is your best quality when working under pressure?" },
+  { category: "Strength", q: "How has your management experience made you a better person to work with?" },
+  { category: "Strength", q: "What skill do you have that most people your age don't?" },
+  { category: "Strength", q: "Give me an example of a time your communication skills made a real difference." },
+  { category: "Strength", q: "What is the quality that makes you most effective in a team?" },
+  { category: "Strength", q: "Describe a time you stayed calm when everyone else around you was stressed." },
+  { category: "Strength", q: "What's the one thing you are most confident doing that directly applies to this role?" },
+  { category: "Strength", q: "How does your can-do attitude actually look in practice? Give me a specific example." },
+  { category: "Strength", q: "Tell me about a time your resilience was tested. How did you get through it?" },
+  { category: "Strength", q: "What is your superpower when it comes to serving people?" },
+  { category: "Strength", q: "How do you handle situations that are completely new to you?" },
+
+  // ── WEAKNESS (8) ──
+  { category: "Weakness", q: "What is your greatest weakness, and how do you manage it?" },
+  { category: "Weakness", q: "Tell me about a time your weakness caused a real problem. What happened?" },
+  { category: "Weakness", q: "What is the one area of this role you feel least prepared for?" },
+  { category: "Weakness", q: "What kind of working environment brings out the worst in you?" },
+  { category: "Weakness", q: "Have you ever received feedback you disagreed with? How did you handle it?" },
+  { category: "Weakness", q: "What is something you are still working on improving about yourself?" },
+  { category: "Weakness", q: "If you could go back and do one thing differently in your career, what would it be?" },
+  { category: "Weakness", q: "How do you handle it when you feel you let someone down?" },
+
+  // ── SERVICE EXCELLENCE (15) ──
+  { category: "Service", q: "What does excellent customer service mean to you? Give me a real example." },
+  { category: "Service", q: "Tell us about the best service you have ever given to a customer." },
+  { category: "Service", q: "Tell me about a time you went above and beyond what was expected of you." },
+  { category: "Service", q: "Describe a time a customer was deeply unhappy. How did you turn it around?" },
+  { category: "Service", q: "How is face-to-face service on a plane different from customer support in an office?" },
+  { category: "Service", q: "How do you make someone feel genuinely cared for, not just processed?" },
+  { category: "Service", q: "Tell me about a time a small gesture made a big difference to someone." },
+  { category: "Service", q: "Have you ever done something for a customer that was outside your job description? What and why?" },
+  { category: "Service", q: "How do you stay warm and attentive toward the end of a long, exhausting shift?" },
+  { category: "Service", q: "What does it feel like when you know you've truly made someone's day better?" },
+  { category: "Service", q: "Describe the worst service experience you've witnessed. What would you have done differently?" },
+  { category: "Service", q: "How do you personalise service for different types of customers?" },
+  { category: "Service", q: "Tell me about a time you had to deliver bad news to a customer. How did you do it?" },
+  { category: "Service", q: "What's the difference between being polite and being genuinely caring?" },
+  { category: "Service", q: "A regular business passenger seems distracted and stressed. What do you do?" },
+
+  // ── SCENARIO — PASSENGERS (25) ──
+  { category: "Scenario", q: "A passenger refuses to fasten their seatbelt before takeoff. How do you handle this?" },
+  { category: "Scenario", q: "Two passengers are arguing loudly onboard. What do you do?" },
+  { category: "Scenario", q: "A passenger is visibly upset about a flight delay. How do you approach them?" },
+  { category: "Scenario", q: "A passenger is being verbally abusive to you. What is your response?" },
+  { category: "Scenario", q: "You notice a passenger is crying quietly alone. What do you do?" },
+  { category: "Scenario", q: "A child is travelling alone and seems scared. How do you help them?" },
+  { category: "Scenario", q: "A passenger demands special treatment that clearly violates policy. How do you handle it?" },
+  { category: "Scenario", q: "A passenger becomes seriously ill mid-flight. Walk me through what you would do." },
+  { category: "Scenario", q: "A passenger keeps pressing the call button for minor requests. How do you manage it without making them feel dismissed?" },
+  { category: "Scenario", q: "A passenger who has already had too much alcohol asks for another drink. What do you do?" },
+  { category: "Scenario", q: "A passenger is extremely rude to another passenger. How do you step in?" },
+  { category: "Scenario", q: "A first-class passenger complains that economy passengers are too noisy. What do you do?" },
+  { category: "Scenario", q: "A passenger is allergic to something in the meal and is panicking. What do you do?" },
+  { category: "Scenario", q: "A passenger misses their connecting flight because of your airline's delay. How do you handle their frustration?" },
+  { category: "Scenario", q: "You are asked to handle a passenger who does not speak English or Thai. How do you manage?" },
+  { category: "Scenario", q: "A passenger claims they pre-ordered a special meal that isn't available on board. What do you do?" },
+  { category: "Scenario", q: "A passenger is extremely anxious about flying and is hyperventilating. How do you help?" },
+  { category: "Scenario", q: "An elderly passenger needs assistance using the lavatory. How do you handle this with dignity?" },
+  { category: "Scenario", q: "A passenger refuses to put their bag in the overhead bin, blocking others. How do you manage this?" },
+  { category: "Scenario", q: "Two passengers want the same seat. How do you resolve this calmly?" },
+  { category: "Scenario", q: "A passenger complains loudly that the cabin temperature is too cold. Others nearby seem fine. What do you do?" },
+  { category: "Scenario", q: "A passenger falls asleep and misses their meal service. They wake up angry. What do you do?" },
+  { category: "Scenario", q: "A business class passenger says their entertainment screen is broken and is furious. How do you handle it?" },
+  { category: "Scenario", q: "A family is upset because their seats were separated at check-in. How do you help them?" },
+  { category: "Scenario", q: "A passenger threatens to complain to the airline about something that was not your fault. How do you respond?" },
+
+  // ── SCENARIO — SAFETY (15) ──
+  { category: "Safety", q: "What would you do if you saw a colleague not following safety procedures?" },
+  { category: "Safety", q: "If you made a mistake that could affect safety, what would you do even if no one noticed?" },
+  { category: "Safety", q: "How do you balance being kind and approachable with being firm about safety rules?" },
+  { category: "Safety", q: "Why is safety more important than passenger satisfaction?" },
+  { category: "Safety", q: "A passenger refuses to follow your safety instruction and becomes argumentative. What do you do?" },
+  { category: "Safety", q: "You are mid-service and hear an unusual sound from the cabin. What do you do?" },
+  { category: "Safety", q: "Describe how you would handle a turbulence emergency when you are away from your jump seat." },
+  { category: "Safety", q: "A colleague tells you to skip a safety check because the flight is delayed. How do you respond?" },
+  { category: "Safety", q: "What does a safety-first mindset look like in everyday inflight service — not just in emergencies?" },
+  { category: "Safety", q: "A passenger is trying to open the cabin door mid-flight as a joke. What is your immediate response?" },
+  { category: "Safety", q: "You notice a suspicious unattended bag in the cabin. What do you do?" },
+  { category: "Safety", q: "How do you stay alert and safety-focused during the last two hours of a 12-hour flight?" },
+  { category: "Safety", q: "What would you do if a senior crew member asked you to do something you believed was unsafe?" },
+  { category: "Safety", q: "How do you ensure every passenger has understood the safety briefing?" },
+  { category: "Safety", q: "A passenger with a disability needs evacuation assistance. How do you prepare and respond?" },
+
+  // ── COMPETENCY (20) ──
+  { category: "Competency", q: "Tell me about a time you made a mistake at work. What happened and what did you learn?" },
+  { category: "Competency", q: "Tell me about a time you made a mistake no one noticed but you. What did you do?" },
+  { category: "Competency", q: "Describe a situation where you had to make a quick decision under pressure." },
+  { category: "Competency", q: "Tell me about a time you had a conflict with a colleague. How did you resolve it?" },
+  { category: "Competency", q: "Describe a time you received difficult feedback. How did you react?" },
+  { category: "Competency", q: "Tell me about a time you changed your mind about something important." },
+  { category: "Competency", q: "When was the last time you felt you failed at something? What did you do next?" },
+  { category: "Competency", q: "Tell me about a time you had to adapt quickly to an unexpected change." },
+  { category: "Competency", q: "Describe a time when you had too many tasks and not enough time. How did you manage?" },
+  { category: "Competency", q: "Tell me about a time you had to work with someone whose style was very different from yours." },
+  { category: "Competency", q: "Describe a time you had to deliver results without all the resources or information you needed." },
+  { category: "Competency", q: "Tell me about a time you had to say no to a customer or colleague. How did you do it?" },
+  { category: "Competency", q: "Describe a time you took initiative without being asked. What was the outcome?" },
+  { category: "Competency", q: "Tell me about a time something went wrong on a busy day. How did you recover?" },
+  { category: "Competency", q: "Describe a time you had to handle a complaint that was not your fault but became your problem." },
+  { category: "Competency", q: "Tell me about a time you had to learn something new very quickly. How did you approach it?" },
+  { category: "Competency", q: "Describe a time you noticed a problem before it became serious. What did you do?" },
+  { category: "Competency", q: "Tell me about a time you worked in a high-pressure environment for a sustained period. How did you cope?" },
+  { category: "Competency", q: "Describe a moment when you had to represent your company during a difficult situation with a client." },
+  { category: "Competency", q: "Tell me about a time you disagreed with a decision made by management. What did you do?" },
+
+  // ── LEADERSHIP & TEAMWORK (15) ──
+  { category: "Leadership", q: "Describe a time you showed leadership or went above and beyond for your team." },
+  { category: "Leadership", q: "Tell me about a time you had great teamwork. What was your specific role?" },
+  { category: "Leadership", q: "How do you support a team member who is struggling or making mistakes?" },
+  { category: "Leadership", q: "If we asked your colleagues what it's like to work with you, what would they say?" },
+  { category: "Leadership", q: "Tell me about a time you had to lead without a formal title or authority." },
+  { category: "Leadership", q: "How do you motivate people who are tired or demotivated?" },
+  { category: "Leadership", q: "Describe a time you successfully brought two people with different opinions to a common decision." },
+  { category: "Leadership", q: "Tell me about a time your team failed. What was your role in it and what did you learn?" },
+  { category: "Leadership", q: "How do you earn trust quickly from people you've just met?" },
+  { category: "Leadership", q: "Describe how you would handle being the most experienced person on a crew but not having the most seniority." },
+  { category: "Leadership", q: "Tell me about a time you coached someone to improve. What approach did you take?" },
+  { category: "Leadership", q: "How do you handle it when a team member takes credit for your work?" },
+  { category: "Leadership", q: "Describe a time you had to give someone difficult feedback. How did you do it?" },
+  { category: "Leadership", q: "What kind of team member do you find most challenging to work with, and how do you handle it?" },
+  { category: "Leadership", q: "Tell me about a time the whole team was stressed and how you contributed to keeping things together." },
+
+  // ── CULTURAL FIT & PERSONAL (20) ──
+  { category: "Cultural Fit", q: "How do you deal with cultural differences among passengers or colleagues?" },
+  { category: "Cultural Fit", q: "You will work with people from over 50 nationalities. How do you adapt?" },
+  { category: "Cultural Fit", q: "What have you learned about yourself recently?" },
+  { category: "Cultural Fit", q: "People, things, or ideas — which do you value most, and why?" },
+  { category: "Cultural Fit", q: "How do you deal with stress at work? Give me a real example." },
+  { category: "Cultural Fit", q: "How do you maintain energy and positivity during a 12-hour shift?" },
+  { category: "Cultural Fit", q: "How do you take care of your own mental health in a demanding job?" },
+  { category: "Cultural Fit", q: "What do you do to unwind after a very difficult day?" },
+  { category: "Cultural Fit", q: "Tell me about a time you felt out of your depth. How did you manage?" },
+  { category: "Cultural Fit", q: "How do you behave differently when you're having a bad day?" },
+  { category: "Cultural Fit", q: "What kind of passenger would you find hardest to serve with a smile, and how would you manage that?" },
+  { category: "Cultural Fit", q: "Describe a moment in your life that changed how you see people." },
+  { category: "Cultural Fit", q: "How do you feel about being away from home for long periods?" },
+  { category: "Cultural Fit", q: "What does diversity mean to you in the workplace?" },
+  { category: "Cultural Fit", q: "Have you ever had to adjust your behaviour because of cultural differences? Tell me about it." },
+  { category: "Cultural Fit", q: "How do you respond when someone treats you unfairly?" },
+  { category: "Cultural Fit", q: "What do you do when you feel your values conflict with an instruction you've been given?" },
+  { category: "Cultural Fit", q: "Tell me about a time you made someone from a different culture feel welcome." },
+  { category: "Cultural Fit", q: "How do you define professionalism?" },
+  { category: "Cultural Fit", q: "What does work-life balance mean to you in a career like this?" },
+
+  // ── CATHAY KNOWLEDGE (10) ──
+  { category: "Cathay Knowledge", q: "What do you know about Cathay Pacific as an airline?" },
+  { category: "Cathay Knowledge", q: "If you could change one thing about Cathay Pacific, what would it be?" },
+  { category: "Cathay Knowledge", q: "How do Cathay's values — Thoughtful, Progressive, Can-Do Spirit — apply to your personality?" },
+  { category: "Cathay Knowledge", q: "What does 'Life Well Travelled' mean to you as a cabin crew member?" },
+  { category: "Cathay Knowledge", q: "Cathay recently won World's Best Economy Class two years in a row. What do you think makes that possible?" },
+  { category: "Cathay Knowledge", q: "What do you think makes Cathay Pacific different from other Asian airlines?" },
+  { category: "Cathay Knowledge", q: "How would you represent the Cathay brand to a passenger who has never flown with us before?" },
+  { category: "Cathay Knowledge", q: "What do you know about Cathay's sustainability and ESG commitments?" },
+  { category: "Cathay Knowledge", q: "If you joined Cathay and felt the service standard fell short one day, what would you do?" },
+  { category: "Cathay Knowledge", q: "How does being a member of the Oneworld Alliance affect the passenger experience?" },
+
+  // ── BONUS ROUND — TRICKY & UNEXPECTED (25) ──
+  { category: "Tricky", q: "If a senior crew member asked you to do something you thought was wrong, what would you do?" },
+  { category: "Tricky", q: "How would you handle being publicly corrected by a senior crew member in front of passengers?" },
+  { category: "Tricky", q: "A passenger tells you privately that they are suicidal. What do you do?" },
+  { category: "Tricky", q: "You are exhausted after back-to-back long flights. How do you ensure your service doesn't suffer?" },
+  { category: "Tricky", q: "A passenger flirts with you persistently and makes you uncomfortable. How do you handle it professionally?" },
+  { category: "Tricky", q: "If you witnessed a colleague being rude to a passenger behind closed doors, what would you do?" },
+  { category: "Tricky", q: "A passenger accuses you of being racist. How do you respond?" },
+  { category: "Tricky", q: "You forgot to complete a task during service. You only realise after the flight. What do you do?" },
+  { category: "Tricky", q: "A passenger films you without consent and says they'll post it online. How do you handle this?" },
+  { category: "Tricky", q: "You strongly disagree with how a colleague handled a passenger situation. The flight is over. What do you do?" },
+  { category: "Tricky", q: "How would you cope if you were away from family for weeks and feeling homesick during a trip?" },
+  { category: "Tricky", q: "A passenger gives you a very large tip in cash. What do you do?" },
+  { category: "Tricky", q: "You spill a drink on a business class passenger's suit. What happens next?" },
+  { category: "Tricky", q: "A passenger claims you gave them the wrong meal and demands compensation. The flight is still ongoing. How do you handle it?" },
+  { category: "Tricky", q: "What would you do if you suspected a passenger was carrying something illegal?" },
+  { category: "Tricky", q: "A celebrity passenger asks you for special treatment not available to other passengers. How do you respond?" },
+  { category: "Tricky", q: "You are on a layover and a colleague behaves inappropriately outside of work hours. What do you do?" },
+  { category: "Tricky", q: "How do you respond when a passenger criticises Cathay Pacific directly to you?" },
+  { category: "Tricky", q: "A passenger claims to have a severe allergy but the kitchen has already prepared their meal. What do you do?" },
+  { category: "Tricky", q: "What would you do if two senior crew members gave you contradictory instructions?" },
+  { category: "Tricky", q: "A passenger asks you for your personal phone number at the end of the flight. What do you say?" },
+  { category: "Tricky", q: "You are the most junior crew member and you notice something senior crew missed. What do you do?" },
+  { category: "Tricky", q: "How do you handle a situation where you simply don't know the answer to a passenger's question?" },
+  { category: "Tricky", q: "A passenger is crying and refuses to say why. They don't want help. What do you do?" },
+  { category: "Tricky", q: "If you could redesign the cabin crew training programme, what would you add?" },
+
+  // ── CLOSING (extra) ──
+
+  { category: "Closing", q: "Why should we hire you over other candidates? What makes you stand out?" },
+  { category: "Closing", q: "Is there anything you'd like to add that we haven't covered today?" },
+  { category: "Closing", q: "What is your biggest professional accomplishment and why are you most proud of it?" },
+  { category: "Closing", q: "What would your first 90 days as a Cathay cabin crew member look like?" },
+  { category: "Closing", q: "If you don't get this role today, what will you do?" },
+  { category: "Closing", q: "What do you want passengers to feel every time you serve them?" },
+  { category: "Closing", q: "What would it mean to you personally to become part of the Cathay Pacific team?" },
+  { category: "Closing", q: "Do you have any questions for us?" },
+  { category: "Closing", q: "Looking back at this interview, is there anything you'd like to revisit or add to?" },
+  { category: "Closing", q: "What is the one thing you most want us to remember about you after today?" },
+];
+
+// Shuffle utility
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Build a balanced session: always start with Intro, end with Closing, randomize middle
+function buildSession(count) {
+  const intro = questionBank.filter(q => q.category === "Introduction");
+  const closing = questionBank.filter(q => q.category === "Closing");
+  const middle = shuffle(questionBank.filter(q => q.category !== "Introduction" && q.category !== "Closing"));
+  const picked = [intro[Math.floor(Math.random()*intro.length)], ...middle.slice(0, count - 2), closing[Math.floor(Math.random()*closing.length)]];
+  return picked;
+}
+
+let questions = buildSession(10);
+
+// ── STATE ────────────────────────────────────────────────────────────
+let currentQ = 0;
+let isRecording = false;
+let recognition = null;
+let transcript = "";
+let mode = "voice";
+let sessionLog = [];
+let currentSpeech = null;
+
+// ── SPEECH RECOGNITION ───────────────────────────────────────────────
+function initRecognition() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    document.getElementById('noSupport').style.display = 'block';
+    return null;
+  }
+  const r = new SpeechRecognition();
+  r.continuous = true;
+  r.interimResults = true;
+  r.lang = 'en-US';
+
+  r.onresult = (e) => {
+    let interim = '', final = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      if (e.results[i].isFinal) final += e.results[i][0].transcript;
+      else interim += e.results[i][0].transcript;
+    }
+    transcript += final;
+    const box = document.getElementById('transcriptBox');
+    box.textContent = transcript + interim;
+    box.classList.remove('empty');
+    if (transcript.trim().length > 10) {
+      document.getElementById('submitBtn').disabled = false;
+    }
+  };
+
+  r.onerror = (e) => {
+    console.log('Speech error:', e.error);
+    if (e.error === 'not-allowed') {
+      document.getElementById('noSupport').style.display = 'block';
+      document.getElementById('noSupport').textContent = '⚠️ Microphone access denied. Please allow microphone or switch to Text Mode.';
+    }
+    stopRecording();
+  };
+
+  return r;
+}
+
+// ── MODE ─────────────────────────────────────────────────────────────
+function setMode(m) {
+  mode = m;
+  document.getElementById('modeVoice').classList.toggle('active', m === 'voice');
+  document.getElementById('modeText').classList.toggle('active', m === 'text');
+  document.getElementById('micBtn').style.display = m === 'voice' ? 'flex' : 'none';
+  document.getElementById('micLabel').style.display = m === 'voice' ? 'block' : 'none';
+  document.getElementById('transcriptBox').style.display = m === 'voice' ? 'block' : 'none';
+  document.getElementById('textInput').style.display = m === 'text' ? 'block' : 'none';
+  document.getElementById('recordingWave').classList.add('hidden');
+
+  if (m === 'text') {
+    document.getElementById('textInput').oninput = () => {
+      document.getElementById('submitBtn').disabled = document.getElementById('textInput').value.trim().length < 10;
+    };
+  }
+}
+
+// ── RECORDING ────────────────────────────────────────────────────────
+function toggleRecording() {
+  if (!isRecording) startRecording();
+  else stopRecording();
+}
+
+function startRecording() {
+  transcript = "";
+  const box = document.getElementById('transcriptBox');
+  box.textContent = 'Listening...';
+  box.classList.add('empty');
+  document.getElementById('submitBtn').disabled = true;
+
+  recognition = initRecognition();
+  if (!recognition) return;
+
+  try {
+    recognition.start();
+    isRecording = true;
+    const btn = document.getElementById('micBtn');
+    btn.classList.remove('idle');
+    btn.classList.add('recording');
+    btn.textContent = '⏹';
+    document.getElementById('micLabel').textContent = 'Recording... tap to stop';
+    document.getElementById('recordingWave').classList.remove('hidden');
+    setStatus('recording', 'Recording your answer...');
+  } catch(e) {
+    console.log(e);
+  }
+}
+
+function stopRecording() {
+  isRecording = false;
+  if (recognition) { try { recognition.stop(); } catch(e){} }
+  const btn = document.getElementById('micBtn');
+  btn.classList.remove('recording');
+  btn.classList.add('idle');
+  btn.textContent = '🎙';
+  document.getElementById('micLabel').textContent = 'Tap to speak again';
+  document.getElementById('recordingWave').classList.add('hidden');
+  setStatus('active', 'Answer recorded');
+
+  if (transcript.trim().length > 10) {
+    document.getElementById('submitBtn').disabled = false;
+  }
+}
+
+// ── STATUS ────────────────────────────────────────────────────────────
+function setStatus(type, text) {
+  const dot = document.getElementById('statusDot');
+  dot.className = 'status-dot ' + type;
+  document.getElementById('statusText').textContent = text;
+}
+
+// ── SPEAK (TTS) ───────────────────────────────────────────────────────
+let voicesLoaded = false;
+let pendingSpeech = null;
+
+function loadVoices() {
+  return new Promise(resolve => {
+    const voices = window.speechSynthesis.getVoices();
+    if (voices.length > 0) { resolve(voices); return; }
+    window.speechSynthesis.onvoiceschanged = () => resolve(window.speechSynthesis.getVoices());
+  });
+}
+
+function pickVoice(voices) {
+  const preferred = ['Samantha','Karen','Victoria','Moira','Tessa','Google UK English Female','Microsoft Zira'];
+  for (const name of preferred) {
+    const v = voices.find(v => v.name.includes(name));
+    if (v) return v;
+  }
+  return voices.find(v => v.lang.startsWith('en') && v.name.toLowerCase().includes('female'))
+    || voices.find(v => v.lang.startsWith('en'))
+    || null;
+}
+
+async function speak(text, onEnd) {
+  if (!window.speechSynthesis) { if (onEnd) onEnd(); return; }
+  window.speechSynthesis.cancel();
+
+  const voices = await loadVoices();
+  const u = new SpeechSynthesisUtterance(text);
+  u.rate = 0.92; u.pitch = 1.05; u.volume = 1;
+  const voice = pickVoice(voices);
+  if (voice) u.voice = voice;
+
+  document.getElementById('aiSpeaking').classList.add('show');
+  u.onend = () => {
+    document.getElementById('aiSpeaking').classList.remove('show');
+    if (onEnd) onEnd();
+  };
+  u.onerror = () => {
+    document.getElementById('aiSpeaking').classList.remove('show');
+    if (onEnd) onEnd();
+  };
+  currentSpeech = u;
+
+  // Chrome bug workaround — split long text
+  window.speechSynthesis.speak(u);
+}
+
+function speakQuestion(q) {
+  const intro = "Next question. ";
+  speak(intro + q);
+}
+
+// ── SUBMIT ────────────────────────────────────────────────────────────
+async function submitAnswer() {
+  if (isRecording) stopRecording();
+
+  const answer = mode === 'voice'
+    ? document.getElementById('transcriptBox').textContent
+    : document.getElementById('textInput').value;
+
+  if (!answer || answer.trim().length < 5) return;
+
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('submitBtn').innerHTML = '<span class="spinner"></span>Evaluating...';
+  setStatus('active', 'AI is evaluating your answer...');
+
+  const q = questions[currentQ];
+
+  const payload = {
+    model: "claude-sonnet-4-20250514",
+    max_tokens: 1000,
+    system: `You are a senior Cathay Pacific cabin crew recruiter named Ms. Sarah Chen conducting a real interview. 
+You are evaluating a Thai candidate named Kunrisa Boonchutinan who has 8+ years in customer service, progressed from specialist to manager, has a Thai Airways Flight Training Certificate, Amadeus certificate, interned at Four Points by Sheraton Bangkok, and has a BBA in Tourism Management.
+
+Her key stories:
+- Story 1: Handled angry customer whose system wasn't working — listened calmly, explained what she could do, promised to follow up, did so
+- Story 2: Led team through unknown situations as manager — always found answers for her team
+- Story 3: Walked a foreign visitor to the juristic office even though it was out of her way — genuine care
+- Story 4: Mistake — told a customer any tablet would work, they bought Amazon Fire which doesn't have App Store. She took ownership immediately, offered discount, learned to always verify
+
+Her strength: Can-do attitude + adaptability
+Her weakness: Strong urge to follow through on every request (causes stress, manages with notes and communication)
+
+Cathay Pacific values: Thoughtful, Progressive, Can-Do Spirit (Move Beyond)
+
+Evaluate the answer and respond ONLY in this exact JSON format (no markdown, no backticks):
+{
+  "score": 7,
+  "verdict": "Good",
+  "feedback": "2-3 sentence overall assessment",
+  "strengths": "what was done well in 1-2 sentences",
+  "improvements": ["specific improvement 1", "specific improvement 2", "specific improvement 3"],
+  "suggested_answer": "A better version of 1-2 key sentences from their answer",
+  "follow_up": "One natural follow-up question to ask next as the interviewer"
+}`,
+    messages: [{ role: "user", content: `Interview question: "${q.q}"\n\nKunrisa's answer: "${answer}"\n\nPlease evaluate this answer.` }]
+  };
+
+  // Try direct API first, then CORS proxy fallback
+  const tryFetch = async (url, headers) => {
+    const r = await fetch(url, {
+      method: "POST",
+      headers,
+      body: JSON.stringify(payload)
+    });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return r.json();
+  };
+
+  try {
+    let data;
+    try {
+      // Direct API (works in Claude artifact & localhost)
+      data = await tryFetch("https://api.anthropic.com/v1/messages", {
+        "Content-Type": "application/json",
+        "anthropic-version": "2023-06-01",
+        "anthropic-dangerous-direct-browser-access": "true"
+      });
+    } catch(e) {
+      // CORS proxy fallback (works from file://)
+      const proxyUrl = "https://corsproxy.io/?" + encodeURIComponent("https://api.anthropic.com/v1/messages");
+      data = await tryFetch(proxyUrl, {
+        "Content-Type": "application/json",
+        "anthropic-version": "2023-06-01"
+      });
+    }
+    const raw = data.content[0].text.trim();
+    let result;
+    try {
+      result = JSON.parse(raw);
+    } catch(e) {
+      const match = raw.match(/\{[\s\S]*\}/);
+      result = match ? JSON.parse(match[0]) : null;
+    }
+
+    if (result) showFeedback(result, q.q, answer);
+    else throw new Error("Parse failed");
+
+  } catch(err) {
+    console.error(err);
+    document.getElementById('submitBtn').innerHTML = 'Submit Answer →';
+    document.getElementById('submitBtn').disabled = false;
+    setStatus('recording', '⚠️ ไม่สามารถเชื่อมต่อได้ — ลองใหม่อีกครั้งค่ะ');
+    document.getElementById('noSupport').style.display = 'block';
+    document.getElementById('noSupport').innerHTML = '⚠️ กด Submit อีกครั้งนะคะ ถ้ายัง error อยู่ให้รีเฟรชหน้าแล้วลองใหม่ค่ะ';
+  }
+}
+
+// ── FEEDBACK ──────────────────────────────────────────────────────────
+function showFeedback(result, question, answer) {
+  setStatus('active', 'Feedback ready');
+  document.getElementById('submitBtn').innerHTML = 'Submit Answer →';
+
+  const score = result.score || 0;
+  const isGood = score >= 7;
+
+  const card = document.getElementById('feedbackCard');
+  card.className = `feedback-card show ${isGood ? 'good' : 'improve'}`;
+
+  document.getElementById('feedbackIcon').textContent = isGood ? '✅' : '💡';
+  document.getElementById('feedbackTitle').textContent = isGood ? 'Great answer!' : 'Good attempt — let\'s improve';
+  document.getElementById('scoreBadge').textContent = `${score}/10`;
+
+  document.getElementById('feedbackText').textContent = result.feedback || '';
+
+  // Corrections
+  const corrArea = document.getElementById('correctionArea');
+  corrArea.innerHTML = '';
+  if (result.strengths) {
+    corrArea.innerHTML += `
+      <div class="correction-box">
+        <div class="label">✨ What you did well</div>
+        <div class="content">${result.strengths}</div>
+      </div>`;
+  }
+  if (result.suggested_answer) {
+    corrArea.innerHTML += `
+      <div class="correction-box">
+        <div class="label">💬 Suggested phrasing</div>
+        <div class="content">${result.suggested_answer}</div>
+      </div>`;
+  }
+
+  // Improvements
+  const list = document.getElementById('improvementsList');
+  list.innerHTML = '';
+  if (result.improvements && result.improvements.length) {
+    result.improvements.forEach(imp => {
+      const li = document.createElement('li');
+      li.textContent = imp;
+      list.appendChild(li);
+    });
+  }
+
+  // Log for summary
+  sessionLog.push({ question, answer, score, feedback: result.feedback, improvements: result.improvements || [] });
+
+  // Speak feedback
+  const speakText = `${result.feedback} ${result.strengths || ''} ${result.follow_up ? result.follow_up : ''}`;
+  speak(speakText);
+
+  // Store follow-up for next question
+  if (result.follow_up) {
+    document.getElementById('btnNext').setAttribute('data-followup', result.follow_up);
+  }
+
+  // Update counter
+  document.getElementById('qCounter').textContent = `Question ${currentQ + 1} of ${questions.length}`;
+
+  if (currentQ >= questions.length - 1) {
+    document.getElementById('btnNext').textContent = 'Finish & See Summary 📋';
+    document.getElementById('btnNext').onclick = showSummary;
+  }
+}
+
+// ── NEXT QUESTION ─────────────────────────────────────────────────────
+function nextQuestion() {
+  window.speechSynthesis && window.speechSynthesis.cancel();
+  currentQ++;
+
+  if (currentQ >= questions.length) { showSummary(); return; }
+
+  // Reset UI
+  document.getElementById('feedbackCard').classList.remove('show');
+  document.getElementById('transcriptBox').textContent = 'Your answer will appear here as you speak...';
+  document.getElementById('transcriptBox').classList.add('empty');
+  document.getElementById('textInput').value = '';
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('submitBtn').innerHTML = 'Submit Answer →';
+  document.getElementById('btnNext').onclick = nextQuestion;
+  document.getElementById('btnNext').textContent = 'Next Question →';
+  transcript = '';
+
+  // Check follow-up
+  const followUp = document.getElementById('btnNext').getAttribute('data-followup');
+
+  const q = questions[currentQ];
+  document.getElementById('questionCategory').textContent = q.category;
+  document.getElementById('questionText').textContent = followUp || q.q;
+  document.getElementById('qCounter').textContent = `Question ${currentQ + 1} of ${questions.length}`;
+  setStatus('active', 'Ready for next question');
+
+  speakQuestion(followUp || q.q);
+}
+
+// ── SUMMARY ───────────────────────────────────────────────────────────
+function showSummary() {
+  window.speechSynthesis && window.speechSynthesis.cancel();
+  document.getElementById('feedbackCard').classList.remove('show');
+  document.getElementById('summaryCard').classList.add('show');
+
+  const avg = sessionLog.length
+    ? Math.round(sessionLog.reduce((a, b) => a + b.score, 0) / sessionLog.length)
+    : 0;
+
+  let html = `<div style="text-align:center;margin-bottom:20px;">
+    <div style="font-size:48px;font-weight:700;color:${avg >= 7 ? '#4CAF50' : '#F44336'}">${avg}<span style="font-size:24px;color:var(--muted)">/10</span></div>
+    <div style="font-size:14px;color:var(--muted)">Average Score — ${sessionLog.length} questions answered</div>
+  </div>`;
+
+  sessionLog.forEach((log, i) => {
+    const isGood = log.score >= 7;
+    html += `<div class="summary-item ${isGood ? 'good' : 'fix'}">
+      <div class="q">Q${i+1}: ${log.question.substring(0,60)}... — Score: ${log.score}/10</div>
+      <div class="note">${log.feedback}</div>
+      ${log.improvements.length ? `<div style="margin-top:8px;font-size:12px;color:var(--muted)">→ ${log.improvements[0]}</div>` : ''}
+    </div>`;
+  });
+
+  document.getElementById('summaryContent').innerHTML = html;
+  speak(`Well done Kunrisa. Your average score today was ${avg} out of 10. ${avg >= 7 ? "You performed really well. Keep practicing your stories and you will be ready." : "Keep working on your answers, especially making them more specific with real examples. You are making great progress."}`);
+}
+
+// ── SESSION LENGTH ────────────────────────────────────────────────────
+let sessionLength = 5;
+function setSessionLength(n) {
+  sessionLength = n;
+  ['5','10','15'].forEach(x => {
+    document.getElementById('len'+x).classList.toggle('active', x == n);
+  });
+}
+
+// ── RESTART ───────────────────────────────────────────────────────────
+function restartSession() {
+  window.speechSynthesis && window.speechSynthesis.cancel();
+  questions = buildSession(sessionLength);
+  currentQ = 0; sessionLog = []; transcript = '';
+  document.getElementById('summaryCard').classList.remove('show');
+  document.getElementById('feedbackCard').classList.remove('show');
+  document.getElementById('transcriptBox').textContent = 'Your answer will appear here as you speak...';
+  document.getElementById('transcriptBox').classList.add('empty');
+  document.getElementById('textInput').value = '';
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('submitBtn').innerHTML = 'Submit Answer →';
+  document.getElementById('btnNext').onclick = nextQuestion;
+  document.getElementById('btnNext').textContent = 'Next Question →';
+
+  const q = questions[0];
+  document.getElementById('questionCategory').textContent = q.category;
+  document.getElementById('questionText').textContent = q.q;
+  document.getElementById('qCounter').textContent = `Question 1 of ${questions.length}`;
+  setStatus('active', 'Ready to begin');
+  speakQuestion(questions[0].q);
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────
+window.onload = () => {
+  questions = buildSession(sessionLength);
+  window.speechSynthesis && window.speechSynthesis.getVoices();
+  document.getElementById('qCounter').textContent = `Question 1 of ${questions.length}`;
+  setTimeout(() => { speakQuestion(questions[0].q); }, 1000);
+  if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+    setMode('text');
+    document.getElementById('modeVoice').style.opacity = '0.4';
+  }
+};
+</script>
+</body>
+</html>
